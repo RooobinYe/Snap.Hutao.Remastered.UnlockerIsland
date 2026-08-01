@@ -143,7 +143,7 @@ DWORD WINAPI WorkerThread(LPVOID lpParam)
 		std::cout << "    /* Reserved1 */ 0x" << std::hex << o.Reserved1 << "," << std::endl;
 		std::cout << "    /* Reserved2 */ 0x" << std::hex << o.Reserved2 << "," << std::endl;
 		std::cout << "    /* Reserved3 */ 0x" << std::hex << o.Reserved3 << "," << std::endl;
-		std::cout << "    /* Reserved4 */ 0x" << std::hex << o.Reserved4 << "," << std::endl;
+		std::cout << "    /* CameraMoveEx */ 0x" << std::hex << o.CameraMoveEx << "," << std::endl;
 		std::cout << "    /* SetText */ 0x" << std::hex << o.SetText << "," << std::endl;
 		std::cout << "    /* AvatarPaimonAppear */ 0x" << std::hex << o.AvatarPaimonAppear << "," << std::endl;
 		std::cout << "    /* GetComponent */ 0x" << std::hex << o.GetComponent << "," << std::endl;

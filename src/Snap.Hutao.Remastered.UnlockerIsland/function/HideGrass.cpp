@@ -8,30 +8,14 @@
 
 #include <string>
 
-typedef void(*SetActiveFn)(void*, bool);
 typedef Il2CppString* (*GetNameFn)(void*);
 
 void HideGrass::Initialize()
 {
-    if (g_pEnv->Offsets.ObjectActive)
-    {
-        LPVOID setActiveAddr = GetFunctionAddress(g_pEnv->Offsets.ObjectActive);
-        if (setActiveAddr)
-        {
-            setActive = setActiveAddr;
-            MH_CreateHook(setActiveAddr, &HideGrass::HookSetActive, &originalSetActive);
-        }
-    }
-
     if (g_pEnv->Offsets.GetName)
     {
         getName = GetFunctionAddress(g_pEnv->Offsets.GetName);
     }
-}
-
-void* HideGrass::GetHookFunction()
-{
-    return (void*)&HideGrass::HookSetActive;
 }
 
 bool HideGrass::IsEnabled()
@@ -39,7 +23,7 @@ bool HideGrass::IsEnabled()
     return g_pEnv->HideGrass != FALSE;
 }
 
-void HideGrass::HookSetActive(void* pThis, bool active)
+bool HideGrass::FilterSetActive(void* pThis, bool active)
 {
     if (g_pEnv->HideGrass && !CheckResistInBeyd() && active && getName)
     {
@@ -54,13 +38,12 @@ void HideGrass::HookSetActive(void* pThis, bool active)
                     if (wcsstr(name->chars, prefix.c_str()))
                     {
                         Log(name);
-                        return;
+                        return true;
                     }
                 }
             }
         }
     }
 
-    SetActiveFn original = (SetActiveFn)originalSetActive;
-    original(pThis, active);
+    return false;
 }

@@ -2,7 +2,6 @@
 #include "../framework.h"
 #include "../dllmain.h"
 #include "../Cache.h"
-#include "../Logger.h"
 #include "HooksShared.h"
 
 typedef void (*PlayerPerspectiveFn)(void*, bool);

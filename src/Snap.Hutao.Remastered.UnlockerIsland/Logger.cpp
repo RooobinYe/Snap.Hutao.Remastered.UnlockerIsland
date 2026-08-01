@@ -29,6 +29,20 @@ void Log(std::string msg)
 	std::cout << msg << std::endl;
 }
 
+void Log(std::wstring msg)
+{
+	if (!g_pEnv->DebugMode)
+	{
+		return;
+	}
+
+	const wchar_t* wstr = msg.c_str();
+	int len = WideCharToMultiByte(CP_ACP, 0, wstr, -1, nullptr, 0, nullptr, nullptr);
+	std::string str(len - 1, '\0');
+	WideCharToMultiByte(CP_ACP, 0, wstr, -1, &str[0], len, nullptr, nullptr);
+	std::cout << str << std::endl;
+}
+
 void Log(Il2CppString* msg)
 {
 	if (!g_pEnv->DebugMode)

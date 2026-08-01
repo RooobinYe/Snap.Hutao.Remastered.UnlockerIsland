@@ -8,5 +8,6 @@ VoidFunc GetFunctionAddress(DWORD offset);
 INT64 GetVirtualAddress(INT64 offset);
 void InitializeModuleHandle();
 bool IsCallOpcode(BYTE* address);
+bool IsMovOpcode(BYTE* address);
 
 extern HMODULE g_hModule;

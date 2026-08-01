@@ -102,6 +102,7 @@ static std::vector<IFunction*> g_functions;
 typedef int (*SetFovFn)(void*, float);
 typedef void (*UpdateFn)(void*);
 typedef void (*SetUidFn)(void*, uint32_t);
+typedef void(*SetActiveFn)(void*, bool);
 
 static void DispatchUpdate()
 {
@@ -190,6 +191,20 @@ static void HookSetUID(void* pThis, uint32_t uid)
 		SetUidFn original = (SetUidFn)originalSetUID;
 		original(pThis, uid);
 	}
+}
+
+// ===================================================================
+// Master SetActive hook — dispatches to HideGrass and DisableCameraMove
+// ===================================================================
+static void MasterHookSetActive(void* pThis, bool active)
+{
+    if (HideGrass::FilterSetActive(pThis, active))
+        return;
+    if (DisableCameraMove::FilterSetActive(pThis, active))
+        return;
+
+    SetActiveFn original = (SetActiveFn)originalSetActive;
+    original(pThis, active);
 }
 
 // ===================================================================
@@ -286,6 +301,17 @@ void SetupHooks()
 		if (gameUpdateAddr)
 		{
 			MH_CreateHook(gameUpdateAddr, HookGameUpdate, &originalGameUpdate);
+		}
+	}
+
+	// Set up the master SetActive hook (shared by HideGrass and DisableCameraMove)
+	if (offsets->ObjectActive)
+	{
+		LPVOID setActiveAddr = GetFunctionAddress(offsets->ObjectActive);
+		if (setActiveAddr)
+		{
+			setActive = setActiveAddr;
+			MH_CreateHook(setActiveAddr, MasterHookSetActive, &originalSetActive);
 		}
 	}
 }

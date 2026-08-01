@@ -2,16 +2,21 @@
 
 #include "IFunction.h"
 #include "FunctionType.h"
+#include "../utils/Patch.h"
 
 class DisableCameraMove : public IFunction
 {
 public:
     void Initialize() override;
-    void OnUpdate() override {}
+    void OnUpdate() override;
     void* GetHookFunction() override;
     bool IsEnabled() override;
     void SetEnabled(bool enabled) override { (void)enabled; }
     FunctionType GetFunctionType() override { return FunctionType::DISABLE_CAMERA_MOVE; }
 
     static bool HookEventCameraMove(void* pThis, void* event);
+    static bool FilterSetActive(void* pThis, bool active);
+
+private:
+	Patch* patch = nullptr;
 };

@@ -31,6 +31,7 @@ extern std::string SetupQuestBannerPattern;
 extern std::string FindGameObjectPattern;
 extern std::string SetActivePattern;
 extern std::string EventCameraMovePattern;
+extern std::string EventCameraMoveExPattern;
 extern std::string ShowOneDamageTextExPattern;
 extern std::string DisplayFogPattern;
 extern std::string PlayerPerspectivePattern;

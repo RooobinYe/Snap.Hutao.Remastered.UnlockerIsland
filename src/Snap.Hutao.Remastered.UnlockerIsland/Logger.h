@@ -6,4 +6,5 @@
 void Log(const char* msg);
 void Log(const wchar_t* msg);
 void Log(std::string msg);
+void Log(std::wstring msg);
 void Log(Il2CppString* msg);
